@@ -64,6 +64,19 @@
   --toolbar-field-focus-border-color: var(--zft-field-border-focus, transparent) !important;
 }
 
+/* Zen paints the resting/hovered URL bar with its generic toolbar-tile colour, not the field
+ * colour, so it came out grey. Use the theme's field colour, and its focus colour when focused. */
+:root[zen-ff-theme-has~="field"] #urlbar {
+  & > .urlbar-background,
+  &:hover > .urlbar-background {
+    background: var(--zft-field) !important;
+  }
+
+  &:is([focused="true"], [focused]) > .urlbar-background {
+    background: var(--zft-field-focus, var(--zft-field)) !important;
+  }
+}
+
 /* Selected tab (regular tabs, and essentials which Zen styles separately). Theme highlight
  * colours are often faint (made for Firefox's opaque toolbar), so by default some of the
  * theme's text colour is mixed in to make them stand out; "Highlight strength" tunes it. */
