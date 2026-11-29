@@ -70,10 +70,14 @@
   & > .urlbar-background,
   &:hover > .urlbar-background {
     background: var(--zft-field) !important;
+    /* Faint outline so the bar's edge shows even when it matches the frame colour. */
+    outline: 1px solid color-mix(in srgb, var(--zft-field-text, var(--zft-text, currentColor)) 15%, transparent) !important;
+    outline-offset: -1px !important;
   }
 
   &:is([focused="true"], [focused]) > .urlbar-background {
     background: var(--zft-field-focus, var(--zft-field)) !important;
+    outline-color: var(--zft-field-border-focus, color-mix(in srgb, var(--zft-field-text, var(--zft-text, currentColor)) 30%, transparent)) !important;
   }
 }
 
