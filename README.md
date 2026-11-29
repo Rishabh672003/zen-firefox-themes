@@ -49,3 +49,8 @@ Then install any theme from addons.mozilla.org in Zen (for example
   Firefox theme in about:addons to get them back.
 
 Tested on Zen 1.24.3b with Dark space 1.1.2.
+
+## License
+
+Copyright (C) 2026 Rishabh672003. Licensed under the [GNU General Public License v3.0](LICENSE)
+or (at your option) any later version.
