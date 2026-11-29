@@ -1,0 +1,105 @@
+/* Firefox Themes for Zen
+ *
+ * firefox-themes.uc.js exposes the active Firefox theme as --zft-* variables and lists the
+ * parts the theme defines in [zen-ff-theme-has]. Each block below only applies when the theme
+ * defines that part, so anything else keeps Zen's look. !important: mod loaders inject this as
+ * a user sheet, and Zen sets several of these with !important or from JS.
+ */
+
+/* Frame: the window background behind the sidebar and toolbar (Zen's gradient). */
+:root[zen-ff-theme-has~="frame"] {
+  --zen-main-browser-background: var(--zft-frame) !important;
+  --zen-main-browser-background-toolbar: var(--zft-frame) !important;
+  --zen-main-browser-background-old: var(--zft-frame) !important;
+  --zen-main-browser-background-toolbar-old: var(--zft-frame) !important;
+  --zen-themed-toolbar-bg-transparent: var(--zft-frame) !important;
+  --zen-background-opacity: 1 !important;
+
+  &:-moz-window-inactive {
+    --zen-main-browser-background: var(--zft-frame-inactive) !important;
+    --zen-main-browser-background-toolbar: var(--zft-frame-inactive) !important;
+  }
+
+  /* The theme provides the whole look, so drop Zen's grain texture on top of it. */
+  & .zen-browser-grain {
+    display: none !important;
+  }
+}
+
+/* Theme images (e.g. an animated starfield): painted behind the sidebar and toolbar, and on
+ * Zen's floating toolbar background (compact mode, expand-on-hover overlay) in the same place,
+ * so they line up. */
+:root[zen-ff-theme-has~="images"] .zen-browser-generic-background::after {
+  background-color: var(--zft-frame, var(--zen-main-browser-background)) !important;
+  background-image: var(--zft-images) !important;
+  background-repeat: var(--zft-images-repeat) !important;
+  background-position: var(--zft-images-position) !important;
+  background-attachment: fixed !important;
+  opacity: 1 !important;
+}
+
+/* Text colour and light/dark mode follow the theme. */
+:root[zen-ff-theme-has~="text"] {
+  --toolbox-textcolor: var(--zft-text) !important;
+  --toolbox-textcolor-inactive: var(--zft-text) !important;
+  --toolbar-color: var(--zft-text) !important;
+  --tab-text-color: var(--zft-text) !important;
+}
+
+:root[zen-ff-theme-has~="scheme"] {
+  --toolbar-color-scheme: var(--zft-scheme) !important;
+  color-scheme: var(--zft-scheme) !important;
+}
+
+/* URL bar and other toolbar fields. */
+:root[zen-ff-theme-has~="field"] {
+  --toolbar-field-background-color: var(--zft-field) !important;
+  --toolbar-field-color: var(--zft-field-text, var(--toolbox-textcolor)) !important;
+  --toolbar-field-focus-background-color: var(--zft-field-focus, var(--zft-field)) !important;
+  --toolbar-field-focus-color: var(--zft-field-text-focus, var(--zft-field-text, var(--toolbox-textcolor))) !important;
+  --zen-colors-input-bg: var(--zft-field) !important;
+}
+
+:root[zen-ff-theme-has~="field"] #urlbar:is([focused], [open]) {
+  --toolbar-field-focus-border-color: var(--zft-field-border-focus, transparent) !important;
+}
+
+/* Selected tab (regular tabs, and essentials which Zen styles separately). */
+:root[zen-ff-theme-has~="tab-selected"] {
+  --tab-selected-bgcolor: var(--zft-tab-selected) !important;
+  --tab-selected-textcolor: var(--zft-tab-text) !important;
+
+  & .tabbrowser-tab {
+    --tab-background-color-selected: var(--zft-tab-selected) !important;
+  }
+}
+
+/* Popups and panels. */
+:root[zen-ff-theme-has~="popup"] {
+  --arrowpanel-background: var(--zft-popup) !important;
+  --arrowpanel-color: var(--zft-popup-text, var(--toolbox-textcolor)) !important;
+  --arrowpanel-border-color: var(--zft-popup-border, transparent) !important;
+  --panel-background: var(--zft-popup) !important;
+  --panel-color: var(--zft-popup-text, var(--toolbox-textcolor)) !important;
+  --menu-background-color: var(--zft-popup) !important;
+  --menu-color: var(--zft-popup-text, var(--toolbox-textcolor)) !important;
+  --menuitem-hover-background-color: var(--zft-popup-highlight, var(--button-hover-bgcolor)) !important;
+}
+
+/* Firefox's sidebar panels (bookmarks, history...). */
+:root[zen-ff-theme-has~="sidebar"] {
+  --sidebar-background-color: var(--zft-sidebar) !important;
+  --sidebar-text-color: var(--zft-sidebar-text, var(--toolbox-textcolor)) !important;
+  --sidebar-border-color: var(--zft-sidebar-border, transparent) !important;
+}
+
+/* Toolbar icons and buttons. */
+:root[zen-ff-theme-has~="icons"] {
+  --toolbarbutton-icon-fill: var(--zft-icons) !important;
+  --toolbarbutton-icon-fill-attention: var(--zft-icons-attention, var(--zft-icons)) !important;
+}
+
+:root[zen-ff-theme-has~="buttons"] {
+  --toolbarbutton-hover-background: var(--zft-button-hover) !important;
+  --toolbarbutton-active-background: var(--zft-button-active, var(--zft-button-hover)) !important;
+}

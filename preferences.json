@@ -1,0 +1,8 @@
+[
+  {
+    "type": "checkbox",
+    "property": "mod.firefox-themes.fill-images",
+    "label": "Tile the theme's background image over the whole window (not just a strip at the top)",
+    "defaultValue": true
+  }
+]

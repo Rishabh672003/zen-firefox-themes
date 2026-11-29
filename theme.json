@@ -1,0 +1,15 @@
+{
+  "id": "zen-firefox-themes",
+  "name": "Firefox Themes for Zen",
+  "description": "Applies the Firefox theme you install from addons.mozilla.org to Zen: colours, light/dark mode, URL bar, tabs, popups and the theme's background images (including animated ones). Parts a theme doesn't define keep Zen's look.",
+  "homepage": "https://github.com/Rishabh672003/zen-firefox-themes",
+  "version": "1.0.0",
+  "style": { "chrome": "chrome.css" },
+  "preferences": "preferences.json",
+  "scripts": {
+    "firefox-themes.uc.js": {
+      "include": ["chrome://browser/content/browser.xhtml"]
+    }
+  },
+  "readme": "README.md"
+}
