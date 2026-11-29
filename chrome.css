@@ -81,6 +81,16 @@
   }
 }
 
+/* Zen's "copy URL" chain-link button at the start of the URL bar sits at 30% opacity, which
+ * nearly disappears on dark themes. */
+:root[zen-ff-theme] #zen-copy-url-button {
+  opacity: 0.75 !important;
+
+  &:hover {
+    opacity: 1 !important;
+  }
+}
+
 /* Selected tab (regular tabs, and essentials which Zen styles separately). Theme highlight
  * colours are often faint (made for Firefox's opaque toolbar), so by default some of the
  * theme's text colour is mixed in to make them stand out; "Highlight strength" tunes it. */
@@ -127,10 +137,16 @@
   --sidebar-border-color: var(--zft-sidebar-border, transparent) !important;
 }
 
-/* Toolbar icons and buttons. */
+/* Toolbar icons and buttons. Zen draws every toolbar button's icon at 70% of the text colour
+ * (set per button, so it overrides the theme); use the theme's icon colour at full strength
+ * (its text colour if it has none). Disabled buttons stay dimmed, as in Firefox. */
 :root[zen-ff-theme-has~="icons"] {
   --toolbarbutton-icon-fill: var(--zft-icons) !important;
   --toolbarbutton-icon-fill-attention: var(--zft-icons-attention, var(--zft-icons)) !important;
+}
+
+:root:is([zen-ff-theme-has~="icons"], [zen-ff-theme-has~="text"]) :is(.toolbarbutton-1:not(#tabs-newtab-button), .urlbar-page-action, .identity-box-button) {
+  --toolbarbutton-icon-fill: var(--zft-icons, var(--zft-text)) !important;
 }
 
 :root[zen-ff-theme-has~="buttons"] {
