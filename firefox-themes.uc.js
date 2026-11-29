@@ -21,6 +21,27 @@
   const root = document.documentElement;
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
   const FILL_PREF = "mod.firefox-themes.fill-images";
+  const ANIMATE_PREF = "mod.firefox-themes.animate-images";
+
+  // Still versions of the theme's images (first frame), for when animation is turned off:
+  // an animated background keeps repainting the sidebar and toolbar, which costs CPU.
+  const stills = new Map(); // source URL -> blob: URL of a PNG of its first frame
+  async function stillOf(src) {
+    if (!stills.has(src)) {
+      stills.set(src, (async () => {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        const canvas = document.createElementNS("http://www.w3.org/1999/xhtml", "canvas");
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        canvas.getContext("2d").drawImage(img, 0, 0);
+        const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
+        return URL.createObjectURL(blob);
+      })().catch(() => src)); // if it fails, keep the original image
+    }
+    return stills.get(src);
+  }
 
   // group -> [css variable, theme keys (first one present wins)]
   const GROUPS = {
@@ -86,8 +107,12 @@
     }
   }
 
-  function apply() {
+  let applyCount = 0;
+  async function apply() {
+    const run = ++applyCount; // a newer apply() supersedes this one if images are slow
     const theme = activeTheme();
+    const animate = Services.prefs.getBoolPref(ANIMATE_PREF, true);
+    const imageUrl = async u => (animate ? u : await stillOf(String(u)));
     const has = [];
     const vars = {};
     if (theme) {
@@ -112,7 +137,7 @@
       const position = [];
       const header = theme.headerImage || theme.headerURL;
       if (header) {
-        images.push(cssUrl(header));
+        images.push(cssUrl(await imageUrl(header)));
         repeat.push("no-repeat");
         position.push("right top");
       }
@@ -122,12 +147,15 @@
       // Zen's frame runs the full window height (the sidebar), unlike Firefox's short top
       // bar, so by default an image tiled along one axis is tiled along both to fill it.
       const fill = Services.prefs.getBoolPref(FILL_PREF, true);
-      extra.forEach((u, i) => {
+      for (const [i, u] of extra.entries()) {
         const t = tiling[i] || "no-repeat";
-        images.push(cssUrl(u));
+        images.push(cssUrl(await imageUrl(u)));
         repeat.push(fill && (t === "repeat-x" || t === "repeat-y") ? "repeat" : t);
         position.push(align[i] || "right top");
-      });
+      }
+      if (run !== applyCount) {
+        return;
+      }
       if (images.length) {
         vars["--zft-images"] = images.join(", ");
         vars["--zft-images-repeat"] = repeat.join(", ");
@@ -159,10 +187,12 @@
   const observer = { observe: () => apply() };
   Services.obs.addObserver(observer, "lightweight-theme-styling-update");
   Services.prefs.addObserver(FILL_PREF, observer);
+  Services.prefs.addObserver(ANIMATE_PREF, observer);
   darkQuery.addEventListener("change", apply);
   window.addEventListener("unload", () => {
     Services.obs.removeObserver(observer, "lightweight-theme-styling-update");
     Services.prefs.removeObserver(FILL_PREF, observer);
+    Services.prefs.removeObserver(ANIMATE_PREF, observer);
     darkQuery.removeEventListener("change", apply);
   }, { once: true });
 

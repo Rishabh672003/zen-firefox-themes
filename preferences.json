@@ -1,5 +1,25 @@
 [
   {
+    "type": "dropdown",
+    "property": "mod.firefox-themes.highlight-boost",
+    "label": "Highlight strength (current tab, pinned apps)",
+    "defaultValue": "12",
+    "placeholder": false,
+    "options": [
+      { "value": "0", "label": "Theme's exact colours" },
+      { "value": "6", "label": "Slightly brighter" },
+      { "value": "12", "label": "Brighter (default)" },
+      { "value": "20", "label": "Much brighter" },
+      { "value": "30", "label": "Strongest" }
+    ]
+  },
+  {
+    "type": "checkbox",
+    "property": "mod.firefox-themes.animate-images",
+    "label": "Animate the theme's background (turn off to save CPU: shows a still frame)",
+    "defaultValue": true
+  },
+  {
     "type": "checkbox",
     "property": "mod.firefox-themes.fill-images",
     "label": "Tile the theme's background image over the whole window (not just a strip at the top)",

@@ -64,14 +64,31 @@
   --toolbar-field-focus-border-color: var(--zft-field-border-focus, transparent) !important;
 }
 
-/* Selected tab (regular tabs, and essentials which Zen styles separately). */
+/* Selected tab (regular tabs, and essentials which Zen styles separately). Theme highlight
+ * colours are often faint (made for Firefox's opaque toolbar), so by default some of the
+ * theme's text colour is mixed in to make them stand out; "Highlight strength" tunes it. */
+:root[zen-ff-theme] {
+  --zft-boost: 12%;
+  @media -moz-pref("mod.firefox-themes.highlight-boost", "0") { --zft-boost: 0%; }
+  @media -moz-pref("mod.firefox-themes.highlight-boost", "6") { --zft-boost: 6%; }
+  @media -moz-pref("mod.firefox-themes.highlight-boost", "20") { --zft-boost: 20%; }
+  @media -moz-pref("mod.firefox-themes.highlight-boost", "30") { --zft-boost: 30%; }
+}
+
 :root[zen-ff-theme-has~="tab-selected"] {
-  --tab-selected-bgcolor: var(--zft-tab-selected) !important;
+  --zft-tab-selected-shown: color-mix(in srgb, var(--zft-text, currentColor) var(--zft-boost), var(--zft-tab-selected));
+  --tab-selected-bgcolor: var(--zft-tab-selected-shown) !important;
   --tab-selected-textcolor: var(--zft-tab-text) !important;
 
   & .tabbrowser-tab {
-    --tab-background-color-selected: var(--zft-tab-selected) !important;
+    --tab-background-color-selected: var(--zft-tab-selected-shown) !important;
   }
+}
+
+/* Essentials (pinned apps) and other toolbar tiles: Zen tints them with the text colour; give
+ * them the same boost so they read on busy or very dark theme backgrounds. */
+:root[zen-ff-theme-has~="text"] {
+  --zen-toolbar-element-bg: color-mix(in srgb, var(--zft-text) calc(15% + var(--zft-boost)), transparent) !important;
 }
 
 /* Popups and panels. */

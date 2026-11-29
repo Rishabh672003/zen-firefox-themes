@@ -35,13 +35,16 @@ Then install any theme from addons.mozilla.org in Zen (for example
 
 | Pref | Default | Meaning |
 | --- | --- | --- |
+| `mod.firefox-themes.highlight-boost` | `"12"` | How much of the theme's text colour is mixed into the current-tab highlight and pinned-app tiles: `0` (theme's exact colours), `6`, `12`, `20`, `30` |
+| `mod.firefox-themes.animate-images` | `true` | Animate the theme's background. Off: shows a still first frame, so nothing keeps repainting (saves CPU) |
 | `mod.firefox-themes.fill-images` | `true` | Tile the theme's background image over the whole window. Firefox themes are made for a short top bar; Zen's sidebar runs the full height. |
 
 ## Notes
 
 - Animated theme backgrounds (like Dark space's starfield GIF) keep repainting the parts of
-  the window they cover: the sidebar and toolbar, not web pages. That costs about the same as
-  in Firefox.
+  the window they cover: the sidebar and toolbar, not web pages. On a slow or busy CPU, turn
+  off *Animate the theme's background*. Measured idle: 60 composites per 2 s animated, 0 with
+  the still frame.
 - Zen's per-space gradient themes are replaced while a Firefox theme is active. Disable the
   Firefox theme in about:addons to get them back.
 
