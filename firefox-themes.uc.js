@@ -15,9 +15,17 @@
   }
   window.__zenFirefoxThemes = true;
 
-  const { LightweightThemeManager } = ChromeUtils.importESModule(
-    "resource://gre/modules/LightweightThemeManager.sys.mjs"
-  );
+  // Fail safe: if Firefox/Zen moves the theme manager, or theme data changes shape, log it and
+  // leave Zen's own look (all CSS here is gated on attributes this script sets).
+  let LightweightThemeManager;
+  try {
+    ({ LightweightThemeManager } = ChromeUtils.importESModule(
+      "resource://gre/modules/LightweightThemeManager.sys.mjs"
+    ));
+  } catch (e) {
+    console.error("[firefox-themes] theme manager not found; mod inactive. Please report it.", e);
+    return;
+  }
   const root = document.documentElement;
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
   const FILL_PREF = "mod.firefox-themes.fill-images";
@@ -108,7 +116,12 @@
   }
 
   let applyCount = 0;
-  async function apply() {
+  const apply = () => applyTheme().catch(e => {
+    console.error("[firefox-themes] couldn't apply the theme; using Zen's look", e);
+    root.removeAttribute("zen-ff-theme");
+    root.removeAttribute("zen-ff-theme-has");
+  });
+  async function applyTheme() {
     const run = ++applyCount; // a newer apply() supersedes this one if images are slow
     const theme = activeTheme();
     const animate = Services.prefs.getBoolPref(ANIMATE_PREF, true);
