@@ -149,7 +149,9 @@
   --toolbarbutton-icon-fill: var(--zft-icons, var(--zft-text)) !important;
 }
 
+/* Zen's toolbar buttons read the --toolbarbutton-background-color-* tokens (Zen sets them to a
+ * faint tint with !important), not Firefox's older --toolbarbutton-hover-background. */
 :root[zen-ff-theme-has~="buttons"] {
-  --toolbarbutton-hover-background: var(--zft-button-hover) !important;
-  --toolbarbutton-active-background: var(--zft-button-active, var(--zft-button-hover)) !important;
+  --toolbarbutton-background-color-hover: var(--zft-button-hover) !important;
+  --toolbarbutton-background-color-active: var(--zft-button-active, var(--zft-button-hover)) !important;
 }
