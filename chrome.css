@@ -127,7 +127,12 @@
   --panel-color: var(--zft-popup-text, var(--toolbox-textcolor)) !important;
   --menu-background-color: var(--zft-popup) !important;
   --menu-color: var(--zft-popup-text, var(--toolbox-textcolor)) !important;
-  --menuitem-hover-background-color: var(--zft-popup-highlight, var(--button-hover-bgcolor)) !important;
+}
+/* Menu item hover: Firefox paints it with the system colour -moz-menuhover directly (no variable
+ * to override), so set it on the items. Themes without popup_highlight keep the system colour. */
+:root[zen-ff-theme-has~="popup"] :is(menuitem, menu)[_moz-menuactive]:not([disabled]) {
+  background-color: var(--zft-popup-highlight, -moz-menuhover) !important;
+  color: var(--zft-popup-highlight-text, -moz-menuhovertext) !important;
 }
 
 /* Firefox's sidebar panels (bookmarks, history...). */
