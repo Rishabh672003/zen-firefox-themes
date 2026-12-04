@@ -38,8 +38,10 @@
   opacity: 1 !important;
 }
 
-/* Text colour and light/dark mode follow the theme. */
-:root[zen-ff-theme-has~="text"] {
+/* Text colour and light/dark mode follow the theme. Zen also writes a text colour derived from
+ * each space's own colour inline on zen-workspace, which would darken titles inside the space. */
+:root[zen-ff-theme-has~="text"],
+:root[zen-ff-theme-has~="text"] zen-workspace {
   --toolbox-textcolor: var(--zft-text) !important;
   --toolbox-textcolor-inactive: var(--zft-text) !important;
   --toolbar-color: var(--zft-text) !important;
